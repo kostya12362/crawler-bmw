@@ -1,0 +1,50 @@
+[project]
+name = "bmw_scraper"
+version = "1.4.0"
+description = "Crawler data."
+authors = [{ name = "Kostyantin Ostapenko", email = "rota199804@gmail.com" }]
+requires-python = ">=3.10,<4.0"
+dependencies = [
+    "python-dotenv==1.2.1",
+    "scrapy (>=2.14.1,<3.0.0)",
+    "aiosqlite (>=0.22.1,<0.23.0)",
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.dev.dependencies]
+
+# -------------------------
+# Ruff Configuration
+# -------------------------
+[tool.ruff]
+line-length = 90
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP", "S", "C90", "N", "ANN", "ASYNC", "T20"]
+ignore = ["E501"]
+extend-select = ["RUF100"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401"]
+"tests/**" = ["S101"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.ruff.lint.flake8-annotations]
+mypy-init-return = true
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
+
+[tool.ruff.lint.pyupgrade]
+keep-runtime-typing = false
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
